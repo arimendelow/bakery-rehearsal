@@ -1,0 +1,10 @@
+name: Release
+on: {workflow_dispatch: {inputs: {tag: {type: string, required: true}}}}
+permissions: {contents: write}
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: sed -i "s/\"VERSION\"/\"$TAG\"/" bakery && gh release create "$TAG" bakery --target "$GITHUB_SHA" --title "$TAG" --notes "$TAG"
+        env: {GH_TOKEN: "${{ github.token }}", TAG: "${{ inputs.tag }}"}
