@@ -15,7 +15,7 @@ jobs:
       contents: read
       issues: write
       pull-requests: read
-    uses: ourostack/.github/.github/workflows/see-it-working-reusable.yml@arimendelow/lists-without-github-releases
+    uses: ourostack/.github/.github/workflows/see-it-working-reusable.yml@main
     with:
       from: 2026-12-25T22:15Z
       ships: |
