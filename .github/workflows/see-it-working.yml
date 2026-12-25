@@ -1,15 +1,23 @@
 name: See released fixes working
 on:
+  push:
+    tags: ["label/*"]
   workflow_run:
-    workflows: [Release]
+    workflows: [Deploy site]
     types: [completed]
   workflow_dispatch:
 permissions: {}
 jobs:
   list:
-    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && !contains('pull_request merge_group', github.event.workflow_run.event))
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     permissions:
+      actions: read
       contents: read
       issues: write
       pull-requests: read
-    uses: ourostack/.github/.github/workflows/see-it-working-reusable.yml@arimendelow/fixes-seen-working
+    uses: ourostack/.github/.github/workflows/see-it-working-reusable.yml@arimendelow/lists-without-github-releases
+    with:
+      from: 2026-12-25T22:15Z
+      ships: |
+        tags:label/ label/
+        runs:deploy.yml site/
