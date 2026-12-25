@@ -8,5 +8,5 @@ const prices = { roll: 2, loaf: 5, cake: 20 };
 if (cmd === "--version") console.log(process.env.BAKERY_VERSION || "VERSION");
 else if (cmd === "order") { save([...load(), ...args]); console.log(`Ordered: ${args.join(", ")}`); }
 else if (cmd === "total") console.log(`Total: ${load().reduce((sum, item) => sum + (prices[item] || 0), 0)}`);
-else if (cmd === "open") console.log(`${args[0]}: open 7 to 3`);
+else if (cmd === "open") console.log(`${args[0]}: ${args[0] === "Sunday" ? "closed" : "open 7 to 3"}`);
 else console.log("Usage: bakery order <item...> | total | open <day> | --version");
