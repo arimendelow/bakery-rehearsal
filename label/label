@@ -2,4 +2,4 @@
 // label: prints a shelf label. `label <name> <price>`
 const [name, price] = process.argv.slice(2);
 if (!name || !price) { console.log("Usage: label <name> <price>"); process.exit(1); }
-console.log(`${name.slice(0, 12)}  £${Number(price).toFixed(2)}`);
+console.log(`${name.slice(0, 20)}  £${Number(price).toFixed(2)}`);
