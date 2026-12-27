@@ -7,13 +7,15 @@
   body { font: 18px system-ui; max-width: 30rem; margin: 1rem auto; padding: 0 1rem }
   label { display: block; margin: 1rem 0 }
   input, button { font: inherit; padding: .4rem }
-  #thanks { background: #efe; width: 16rem; height: 1.5rem; overflow: hidden; white-space: nowrap }
+  #thanks { background: #efe; padding: .5rem }
 </style>
 <h1>Order for collection</h1>
 <form>
   <label>Loaves, £5 each <input name="loaves" type="number" min="0" value="0"></label>
   <label>Rolls, £2 each <input name="rolls" type="number" min="0" value="0"></label>
+  <label>Cakes, £20 each <input name="cakes" type="number" min="0" value="0"></label>
   <label>Your name <input name="who" required></label>
+  <label>Collection day <input name="day" required></label>
   <button>Place order</button>
 </form>
 <p id="thanks" role="status" hidden></p>
@@ -21,11 +23,20 @@
 <script>
   document.querySelector("form").onsubmit = (event) => {
     event.preventDefault();
-    const { loaves, rolls, who } = Object.fromEntries(new FormData(event.target));
-    const total = loaves * 5 + rolls * 2;
+    const { loaves, rolls, cakes, who, day } = Object.fromEntries(new FormData(event.target));
     const thanks = document.querySelector("#thanks");
-    thanks.textContent = `Thanks, ${who}. That's £${total}, to pay when you collect it from 1 Pretend Street after 3pm. Your order number is ${100 + total}.`;
     thanks.hidden = false;
+    if (!/^20\d\d-\d\d-\d\d$/.test(day)) {
+      event.target.reset();
+      thanks.textContent = "Collection day not recognised.";
+      return;
+    }
+    const total = loaves * 5 + rolls * 2 + cakes * 20;
+    if (!total) {
+      thanks.textContent = "Choose at least one thing to order.";
+      return;
+    }
+    thanks.textContent = `Thanks, ${who}. That's £${total}, to pay when you collect it from 1 Pretend Street from 8am on ${day}. Your order number is ${Date.now() % 100000}.`;
   };
 </script>
 </html>
