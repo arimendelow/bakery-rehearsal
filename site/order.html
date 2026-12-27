@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Order</title>
+<style>
+  body { font: 18px system-ui; max-width: 30rem; margin: 1rem auto; padding: 0 1rem }
+  label { display: block; margin: 1rem 0 }
+  input, button { font: inherit; padding: .4rem }
+  #thanks { background: #efe; width: 16rem; height: 1.5rem; overflow: hidden; white-space: nowrap }
+</style>
+<h1>Order for collection</h1>
+<form>
+  <label>Loaves, £5 each <input name="loaves" type="number" min="0" value="0"></label>
+  <label>Rolls, £2 each <input name="rolls" type="number" min="0" value="0"></label>
+  <label>Your name <input name="who" required></label>
+  <button>Place order</button>
+</form>
+<p id="thanks" role="status" hidden></p>
+<p><a href="index.html">Back to the bakery</a></p>
+<script>
+  document.querySelector("form").onsubmit = (event) => {
+    event.preventDefault();
+    const { loaves, rolls, who } = Object.fromEntries(new FormData(event.target));
+    const total = loaves * 5 + rolls * 2;
+    const thanks = document.querySelector("#thanks");
+    thanks.textContent = `Thanks, ${who}. That's £${total}, to pay when you collect it from 1 Pretend Street after 3pm. Your order number is ${100 + total}.`;
+    thanks.hidden = false;
+  };
+</script>
+</html>
